@@ -1,0 +1,43 @@
+# ============================================================
+# 宏文件: fission_yield.mac
+# 用途: 模拟 235U 裂变并生成裂变碎片，用于计算链产额
+# ============================================================
+
+# --- 1. 基础运行控制 ---
+# 日志详细等级
+/run/verbose 1
+#/event/verbose 1
+#/tracking/verbose 1
+
+# --- 2. 材料与几何（使用官方示例的便捷命令，需你的程序支持）---
+# 若你的程序没有 /testhadr/ 系列命令，请注释掉这部分，并在 DetectorConstruction 中定义材料。
+#/testhadr/det/setIsotopeMat U235 92 235 19.05 g/cm3
+#/testhadr/det/setRadius 10 cm
+
+# --- 3. 物理过程关键配置（核心）---
+# 必须激活中子HP模型的裂变碎片产生功能
+/process/had/particle_hp/produce_fission_fragment true
+
+# 可选：启用 Wendt 裂变模型（更精细，但并非所有版本都稳定）
+#process/had/particle_hp/use_Wendt_fission_model true
+
+# 设置极高的衰变时间阈值，确保所有不稳定裂变碎片都能完成衰变链
+/process/had/rdm/thresholdForVeryLongDecayTime 1.0e+60 year
+
+# 可选：关闭中子俘获过程，使模拟更专注于裂变事件
+/process/inactivate nCapture
+
+# --- 4. 初级粒子源（需要你定义）---
+# 以下为示意，具体命令取决于你的 PrimaryGeneratorAction 实现。
+# 通常需要定义中子能量、位置和方向。例如，热中子(0.0253 eV)：
+# /gps/particle neutron
+# /gps/energy 0.0253 eV
+# /gps/position 0 0 0
+# /gps/direction 0 0 1
+
+# --- 5. 运行与输出 ---
+# 设定要模拟的裂变事件数（根据统计精度需求调整，通常需要 10^5 - 10^7）
+/run/beamOn 10000000
+
+# 可选：将分析结果（如直方图、ntuple）保存到文件
+# /analysis/setFileName fission_yield_output

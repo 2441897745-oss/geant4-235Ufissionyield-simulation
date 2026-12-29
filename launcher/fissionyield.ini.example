@@ -1,0 +1,15 @@
+# Optional configuration for fissionyield.exe.
+# Copy to fissionyield.ini next to fissionyield.exe and edit paths as needed.
+# Priority: environment variables > fissionyield.ini > auto-detect.
+
+# Project root (contains decay_evolution/ and data/endf/)
+# project_dir=C:\work\fissionyield
+
+# Geant4 installation prefix (contains bin/, lib/, share\Geant4\data\)
+# geant4_prefix=C:\Program Files\Geant4 11.5.0
+
+# Python executable with torch + matplotlib installed
+# python_exe=C:\Users\user\AppData\Local\Programs\Python\Python311\python.exe
+
+# Built Geant4 simulation executable (default: <project_dir>\build\fissionyield.exe)
+# geant4_exe=C:\work\fissionyield\build\fissionyield.exe

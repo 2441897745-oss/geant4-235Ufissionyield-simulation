@@ -1,0 +1,4 @@
+# Slayer dependency for decay_evolution.py (CPU wheel is sufficient)
+torch>=2.0
+# Chain activity plots
+matplotlib>=3.5

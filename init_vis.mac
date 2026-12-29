@@ -1,0 +1,43 @@
+# 交互式可视化初始化宏（配合 `./fissionyield --vis` 使用）
+# 打开视窗、绘制几何和粒子径迹；启动后可在命令行输入 `/run/beamOn 10` 等运行事件。
+
+/control/verbose 2
+/run/verbose 2
+
+# 打开 OpenGL 视窗（可通过环境变量 G4VIS_DEFAULT_DRIVER 覆盖驱动）
+/vis/open OGL 900x700-0+0
+
+# 关闭自动刷新，避免建模时闪烁
+/vis/viewer/set/autoRefresh false
+/vis/verbose errors
+
+# 绘制几何体；隐藏世界体积以便查看 235U 靶
+/vis/drawVolume
+/vis/geometry/set/visibility World 0 false
+/vis/geometry/set/colour Target 0 0 0 1 0.5
+
+# 视角与光照
+/vis/viewer/set/viewpointVector 1 1 1
+/vis/viewer/set/lightsVector -1 -1 -1
+/vis/viewer/set/style surface
+/vis/viewer/set/auxiliaryEdge true
+/vis/viewer/set/lineSegmentsPerCircle 100
+
+# 显示粒子径迹：按电荷着色，显示步点
+/vis/scene/add/trajectories smooth
+/vis/modeling/trajectories/create/drawByCharge
+/vis/modeling/trajectories/drawByCharge-0/default/setDrawStepPts true
+/vis/modeling/trajectories/drawByCharge-0/default/setStepPtsSize 2
+
+# 多个事件的轨迹叠加显示
+/vis/scene/endOfEventAction accumulate
+
+# 坐标轴、比例尺与事件编号
+/vis/scene/add/axes
+/vis/scene/add/scale
+/vis/scene/add/eventID
+
+# 恢复自动刷新
+/vis/viewer/set/autoRefresh true
+/vis/verbose warnings
+/vis/viewer/refresh

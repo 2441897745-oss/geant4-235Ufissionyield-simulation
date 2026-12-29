@@ -1,0 +1,9 @@
+# Build artifacts
+build/
+
+# Python
+__pycache__/
+*.pyc
+
+# Office lock files
+.~lock.*
